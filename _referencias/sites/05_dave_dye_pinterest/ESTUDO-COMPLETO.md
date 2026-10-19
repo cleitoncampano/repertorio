@@ -1,7 +1,7 @@
 # Estudo Completo: O Acervo de Direção de Arte de Dave Dye (`uk.pinterest.com/davedye/`)
 
 > **Fonte original:** `https://uk.pinterest.com/davedye/` (296 boards curados por Dave Dye, ex-presidente do D&AD e criador do lendário blog *Stuff From The Loft*)  
-> **Diretório local:** `/Users/cleiton/Documents/Desenvolvimento/repertorio/_referencias/sites/05_dave_dye_pinterest/`  
+> **Diretório local:** `/Users/cleiton/Documents/Desenvolvimento/repertorio/_referencias/sites/05_dave_dye_pinterest/`
 > **Total de imagens em alta resolução catalogadas em `imagens/`:** 36 arquivos (3 capturas de interface + 33 peças históricas em resolução original `originals` do `i.pinimg.com`)  
 > **Propósito deste documento:** Servir como manual definitivo de **Direção de Arte Publicitária, Arquitetura de Layout Impresso, Tipografia Expressiva e Metáfora Visual** para LLMs que projetam apresentações executivas (PPTX 16:9), carrosséis editoriais (4:5), Reels/Stories (9:16) e pôsteres de alta conversão.
 

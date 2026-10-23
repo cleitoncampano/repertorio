@@ -11,7 +11,7 @@ def upgrade():
     statements = [
         "CREATE TABLE workspaces(id TEXT PRIMARY KEY, name TEXT NOT NULL, name_key TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 1, deleted TEXT, created TEXT NOT NULL, updated TEXT NOT NULL)",
         "CREATE UNIQUE INDEX workspace_names ON workspaces(name_key) WHERE deleted IS NULL",
-        "INSERT INTO workspaces(id,name,name_key,created,updated) VALUES('referencias','Referências','acervo',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'))",
+        "INSERT INTO workspaces(id,name,name_key,created,updated) VALUES('referencias','Referências','referências',strftime('%Y-%m-%dT%H:%M:%fZ','now'),strftime('%Y-%m-%dT%H:%M:%fZ','now'))",
         """CREATE TABLE workspace_references(workspace_id TEXT NOT NULL REFERENCES workspaces(id), ref_id TEXT NOT NULL REFERENCES refs(id),
             state TEXT NOT NULL CHECK(state IN ('published','pending','trashed')), revision INTEGER NOT NULL DEFAULT 1,
             detached INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, updated TEXT NOT NULL, PRIMARY KEY(workspace_id,ref_id))""",

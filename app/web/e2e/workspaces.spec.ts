@@ -18,7 +18,7 @@ test('cria, renomeia, compartilha e exclui espaços diretamente sem restauraçã
  await page.getByRole('button',{name:'Salvar nome',exact:true}).click();
  await expect(page.getByRole('button',{name:'Renomear GrowMate QA novo',exact:true})).toBeVisible();
  await page.screenshot({path:evidence+'/seletor-escuro.png'});
- await page.locator('.space-enter').filter({hasText:'Referências'}).click();
+ await page.locator('.space-enter').filter({hasText:/^Referências/}).click();
  await page.goto('/?workspace=referencias&ref=deck');
  await expect(page.locator('.detail-body h2')).toHaveText('Abertura criativa');
  await page.getByRole('combobox',{name:'Espaço de destino'}).selectOption(grow);
@@ -36,7 +36,7 @@ test('cria, renomeia, compartilha e exclui espaços diretamente sem restauraçã
  await expect(page.locator('.space-enter').filter({hasText:'GrowMate QA novo'})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Restaurar',exact:true})).toHaveCount(0);
   expect((await request.post('/api/workspaces/'+grow+'/state',{data:{deleted:false,expected_revision:3}})).status()).toBe(422);
-  await page.locator('.space-enter').filter({hasText:'Referências'}).click();
+  await page.locator('.space-enter').filter({hasText:/^Referências/}).click();
  await page.reload();
   expect(new URL(page.url()).searchParams.get('workspace')).toBe('referencias');
  await page.setViewportSize({width:390,height:844});

@@ -1,12 +1,16 @@
 # Retomada do projeto
 
+## Nome antigo do acervo removido em 22/10/2026
+
+O espaço Referências tem o ID `referencias` e a origem das apresentações se chama `acervo`. Não reintroduza o nome antigo em textos, código ou dados. Detalhes em `app/VALIDACAO.md`.
+
 ## Plano da Perestroika em 22/10/2026
 
 O Cleiton pediu para transformar `perestroika/` em material acionável para modelos, além do visual. Plano em `docs/PERESTROIKA-PLANO.md`: métodos em `.md` com modelos para preencher, entrada pelo MCP e por três skills, espaço visual próprio e revisor opcional. Nada executado ainda; próxima ação: o Cleiton escolher por onde começar.
 
 ## Espaço Inspiração em 22/10/2026
 
-Referências guarda só apresentações e material do Referências. Referências externas e criações (carrosséis Growmate) estão em **Inspiração**; as criações seguem também em Growmate. Para slides e carrosséis, consulte Referências e Inspiração juntos. Detalhes em `app/VALIDACAO.md`.
+Referências guarda só apresentações e material do acervo. Referências externas e criações (carrosséis Growmate) estão em **Inspiração**; as criações seguem também em Growmate. Para slides e carrosséis, consulte Referências e Inspiração juntos. Detalhes em `app/VALIDACAO.md`.
 
 ## Sem Escolhas e momentos da história revistos em 22/10/2026
 
@@ -62,7 +66,7 @@ Imagem do anúncio no celular do slide 15 gerada e baixada no Adobe Firefly, sem
 
 ## Revisão de desempenho concluída em 18/10/2026
 
-Visual e comportamento preservados. Grafo e busca resolvem vínculos em lote; o grafo Referências passou de 1.024 para quatro consultas e de 227,37 para 111,67 ms na comparação pareada da cópia do acervo. A câmera é atualizada por quadro e gravada após o gesto, com salvamento imediato ao sair, trocar de modo ou desmontar o mapa. Simulação de 480 eventos passou de 480 gravações para uma; capturas antes e depois com pixels idênticos. O ganho de tempo na busca foi menor.
+Visual e comportamento preservados. Grafo e busca resolvem vínculos em lote; o grafo de Referências passou de 1.024 para quatro consultas e de 227,37 para 111,67 ms na comparação pareada da cópia do acervo. A câmera é atualizada por quadro e gravada após o gesto, com salvamento imediato ao sair, trocar de modo ou desmontar o mapa. Simulação de 480 eventos passou de 480 gravações para uma; capturas antes e depois com pixels idênticos. O ganho de tempo na busca foi menor.
 
 Build, 34 testes Python, 34 testes unitários da interface e 25 testes de navegador aprovados. Respostas completas do servidor idênticas. Detalhes e limites em `docs/REPERTORIO-DESEMPENHO.md`; evidências em `_saida/repertorio-qa/performance/`. AGENTS.md, CLAUDE.md e GEMINI.md atualizados. Servidor atualizado ativado e conferido nos dois espaços reais. Interface compilada, atualizar com ⌘R. Próxima ação: experimentar a fluidez do mapa; uma revisão futura da busca deve medir os planos SQL. Preservar as alterações anteriores da palestra e do checkpoint.
 

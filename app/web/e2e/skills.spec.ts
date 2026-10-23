@@ -43,7 +43,7 @@ test('catálogo curado, busca por objetivo e pedido ligado ao espaço',async({pa
  await expect(dialog).toBeHidden();
  await expect(page.getByRole('button',{name:'Montar pedido com Frontend Design',exact:true})).toBeFocused();
  await page.getByRole('button',{name:'Espaços',exact:true}).click();
- await page.locator('.space-enter').filter({hasText:'Referências'}).click();
+ await page.locator('.space-enter').filter({hasText:/^Referências/}).click();
  await expect(page.getByRole('heading',{name:'O que vamos criar?'})).toBeVisible();
  await page.getByRole('button',{name:'Montar pedido com Impeccable',exact:true}).click();
  await expect(page.getByRole('textbox',{name:'Seu pedido para o agente'})).toHaveValue(/Referências/);

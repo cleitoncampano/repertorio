@@ -1,5 +1,11 @@
 # Retomada do projeto
 
+## Apresentações inspiração e kit atualizado em 10/12/2026
+
+A pedido do Cleiton, as apresentações em HTML do curso (`Documents/03-cleiton/cursos/curso-repertorio/apresentacoes`) entraram como três fichas, uma por coleção: ciclos ágeis (24 slides), roadmaps de produto (20) e roadmaps em rotas (48). Cada ficha leva o HTML da coleção e a foto de cada slide (Playwright, movimento reduzido), porque HTML não gera prévia sozinho. Material de fora do projeto entra copiado para `app/.runtime/envios/<pasta>/`, que o app limpa depois do processamento. Espaço novo **Apresentações inspiração** (`fee8ce94-4ceb-47a7-b8ea-a74cef39304f`), com as três fichas também em Apresentações e Inspiração.
+
+O pacote de setup completo foi atualizado no mesmo dia: programa e acervo sincronizados (sem `.git`, `_versoes`, `.venv`, `node_modules` e `app/.runtime`), curadoria nova (`run.sh backup`, 1.636 arquivos do app e 16.341 originais citados, só o vídeo do ChoraPPT faltando, como antes), pasta `apresentacoes-do-curso/` para usar as apresentações sem instalar nada e LEIA-ME com o caminho novo `~/Documents/04-produtos-proprios/repertorio` e a contagem atual dos espaços. Caminhos do AGENTS.md e desta retomada atualizados para a organização de pastas de 06/12.
+
 ## Seis vídeos novos do Prompt Motion em 18/11/2026
 
 A pedido do Cleiton, o espaço Motion foi atualizado com a galeria do prompt-motion.com: 240 vídeos no site, 6 novos e nenhum removido; os 234 antigos não mudaram na origem. Novos: demo de app em HTML (Meng To, skill html-demo), pôster tipográfico quadrado (TechHalla), voo de câmera por landing page (Voicely), teaser do NotchBrowser, lançamento do Hoplite e showreel em capítulos. Rotina usada: `coletar`, `baixar`, `quadros`, fichas escritas a partir das pranchas em `dados/motion/_trabalho/fichas-07.jsonl` (lote em `lotes/lote-07.json`), tipos em `generos.json`, `montar` e `./app/run.sh import-motion --workspace 81287ed7-121b-4249-88f2-bff35d60e1cb`. Resultado: 6 inseridos, 236 preservados, nenhum arquivo faltando; busca pelo MCP confere. Backup da curadoria feito antes da importação. O site agora tem também um blog com 6 artigos sobre prompts de motion (inclui Remotion contra HyperFrames e como tirar a cara de IA), ainda não aproveitado nos guias. Commit local, sem push, pela pendência do repositório público registrada abaixo.
@@ -146,7 +152,7 @@ Pendências de distribuição comercial: definir oferta, suporte e licenciamento
 
 ## Acervo e produção separados em 19/10/2026
 
-A pedido do Cleiton, as duas apresentações mantidas foram transferidas para `/Users/cleiton/Documents/Desenvolvimento/growmate/growmate-marketing/apresentacoes/palestra-cx-ia/`. Organização: `original/`, `final/`, `ferramentas/`, `historico/`, `project.md` e inventário `TRANSFERENCIA.json`. Foram inventariados 298 arquivos de origem e conferidos os 301 arquivos preparados no destino, incluindo as imagens e evidências locais que estavam fora do Git. HTMLs, PDFs, fontes e imagens preservados por SHA-256. As variantes excluídas pelo usuário não foram restauradas. Produção salva no GitHub privado do marketing, commit `9f3ab50`, usando checkout isolado para preservar alterações locais e a fila do agendador.
+A pedido do Cleiton, as duas apresentações mantidas foram transferidas para `/Users/cleiton/Documents/01-growmate/marketing/growmate-marketing/apresentacoes/palestra-cx-ia/`. Organização: `original/`, `final/`, `ferramentas/`, `historico/`, `project.md` e inventário `TRANSFERENCIA.json`. Foram inventariados 298 arquivos de origem e conferidos os 301 arquivos preparados no destino, incluindo as imagens e evidências locais que estavam fora do Git. HTMLs, PDFs, fontes e imagens preservados por SHA-256. As variantes excluídas pelo usuário não foram restauradas. Produção salva no GitHub privado do marketing, commit `9f3ab50`, usando checkout isolado para preservar alterações locais e a fila do agendador.
 
 O projeto Growmate Marketing está conectado ao MCP como `growmate-marketing-15e1a6`, com as instruções anteriores preservadas. As 15.662 referências, os 26.235 arquivos do acervo e os contextos antigos permanecem no Repertório. A pasta `_saida/` foi retirada; as 24 prévias de busca foram levadas para `app/.runtime/search-previews/`. Novas evidências do aplicativo ficam em `app/.runtime/qa/` ou em pasta temporária. O roteiro exige `--saida` explícita no projeto de destino. Instruções e manuais atualizados para produzir fora desta biblioteca.
 
@@ -154,7 +160,7 @@ Validação: 37 testes Python aprovados, fluxo da CLI conferido em diretório te
 
 ## Projeto reorganizado como Repertório em 19/10/2026
 
-Raiz canônica: `/Users/cleiton/Documents/Desenvolvimento/repertorio`. O software saiu da subpasta `repertorio/` para `app/`. Referências é um espaço do acervo, com o mesmo ID `referencias`; Growmate continua independente. O projeto mantém o ID `repert-rio-87e17c`. Links locais ocultos preservam os caminhos antigos, sem duplicar pastas ou arquivos.
+Raiz canônica: `/Users/cleiton/Documents/04-produtos-proprios/repertorio`. O software saiu da subpasta `repertorio/` para `app/`. Referências é um espaço do acervo, com o mesmo ID `referencias`; Growmate continua independente. O projeto mantém o ID `repert-rio-87e17c`. Links locais ocultos preservam os caminhos antigos, sem duplicar pastas ou arquivos.
 
 Banco atualizado em transação, sem reimportação: 15.662 referências, 26.235 arquivos, IDs, vínculos, contextos e escolhas preservados. Todos os arquivos encontrados. Backup anterior e evidências em `_saida/repertorio-qa/organizacao/`. App do Mac recompilado, instalado e conferido: inicia o serviço pela nova raiz. Documentação e operação em `docs/ORGANIZACAO.md`.
 
@@ -162,7 +168,7 @@ Validação: 37 testes Python, 34 testes unitários da interface, 25 testes de n
 
 ## Firefly autônomo e anúncio atualizado em 18/10/2026
 
-Imagem do anúncio no celular do slide 15 gerada e baixada no Adobe Firefly, sem clique do usuário. HTML editável, HTML offline e PDF atualizados em `/Users/cleiton/Documents/Desenvolvimento/growmate/growmate-marketing/apresentacoes/palestra-cx-ia/final/`; recorte e página 15 conferidos. As duas versões HTML produziram capturas idênticas, sem erros. Controle reutilizável em `ferramentas/firefly.py`, operação e correção do foco preso em `docs/FIREFLY.md`. Prompt e procedência salvos na entrega. Próxima ação: usar esse controle para novas imagens quando o usuário pedir.
+Imagem do anúncio no celular do slide 15 gerada e baixada no Adobe Firefly, sem clique do usuário. HTML editável, HTML offline e PDF atualizados em `/Users/cleiton/Documents/01-growmate/marketing/growmate-marketing/apresentacoes/palestra-cx-ia/final/`; recorte e página 15 conferidos. As duas versões HTML produziram capturas idênticas, sem erros. Controle reutilizável em `ferramentas/firefly.py`, operação e correção do foco preso em `docs/FIREFLY.md`. Prompt e procedência salvos na entrega. Próxima ação: usar esse controle para novas imagens quando o usuário pedir.
 
 ## Revisão de desempenho concluída em 18/10/2026
 
@@ -238,7 +244,7 @@ As duas versões da palestra mantidas pelo usuário foram transferidas para o Gr
 
 ## Próxima ação
 
-Para novas peças da Growmate, abrir `/Users/cleiton/Documents/Desenvolvimento/growmate/growmate-marketing` e trabalhar na pasta daquela produção. O projeto está cadastrado no MCP como `growmate-marketing-15e1a6`; o espaço de inspiração é informado por demanda, sem inferir o espaço aberto no aplicativo.
+Para novas peças da Growmate, abrir `/Users/cleiton/Documents/01-growmate/marketing/growmate-marketing` e trabalhar na pasta daquela produção. O projeto está cadastrado no MCP como `growmate-marketing-15e1a6`; o espaço de inspiração é informado por demanda, sem inferir o espaço aberto no aplicativo.
 
 Para apresentar ou continuar a palestra, consultar `apresentacoes/palestra-cx-ia/project.md` no Growmate Marketing. A entrega principal está em `final/palestra-arquivo-unico.html` dentro da produção.
 

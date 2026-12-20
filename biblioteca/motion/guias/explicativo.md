@@ -73,6 +73,14 @@ Os fortes não empilham "Passo 1, 2, 3" em cards. Escolhem uma de três formas d
 - Cor ou estilo que muda sem razão: o público perde quem é quem, e troca de gênero que não é o argumento vira colagem confusa.
 - Exemplo genérico, número inventado ou fato errado. O diagrama de exemplo precisa ser bom de verdade, peças genéricas ou números inventados tiram a autoridade do 3D, e piada visual não salva data errada. Use só números e datas da fonte do usuário.
 
+## Lições do blog do Prompt Motion (27 prompts de explicativo)
+
+- Explicativos têm os prompts mais curtos da galeria (mediana de **15 palavras**, contra 26 no geral). Dos 27 analisados pelo site, só 8 dizem a duração, 8 indicam o estilo visual, 6 mencionam som ou narração, 2 dizem para quem é o vídeo e **zero pedem para conferir os fatos**.
+- **Dê um processo com começo e fim**, não só um tema: "do copo vazio ao drink pronto, mostrando ingredientes e medidas" já entrega a estrutura; "momentos importantes da história de X" força o agente a chutar o que cortar. Se o tema não for físico, ache a sequência nele (uma requisição cruzando o sistema, um número mudando por entrada, uma linha do tempo fechada).
+- **Diga quem assiste**: uma frase como "para quem nunca programou" define vocabulário, ritmo e o que precisa ser traduzido na tela.
+- **Inclua verificação explícita**: sempre adicione "Pesquise antes e mantenha cada fato correto; nunca invente números, datas ou citações" e confira o resultado antes de publicar.
+- **Defina o som**: sem narração, toda ideia precisa ser lida na tela, o que limita o quanto cabe em 30 s (cerca de 5 s por ideia é um bom ponto de partida). Se quiser voz, especifique como gerar ou gravar.
+
 ## Prompt base
 ```
 <direção>

@@ -82,6 +82,14 @@ Escolha quando a meta é fazer alguém entender em segundos o que o produto faz 
 5. Quadros vazios: transição que para no meio, tela quase preta com um elemento minúsculo, desfoque longo. [Produto minúsculo no entalhe da tela que muda de estado](http://127.0.0.1:8766/?workspace=81287ed7-121b-4249-88f2-bff35d60e1cb&ref=motion-jazzen-chen-4542ae)
 6. Número fraco ou inventado e último quadro sem conferência: o texto embaralhado que não termina deixa o endereço errado no fim. [Showreel de estúdio com palavras preenchidas por vídeo e site em 3D](http://127.0.0.1:8766/?workspace=81287ed7-121b-4249-88f2-bff35d60e1cb&ref=motion-andginja-333d32)
 
+## Lições do blog do Prompt Motion (92 prompts de lançamento)
+
+- Mais de um quarto (26 de 92) reaproveitou o prompt viral de showreel de 15 s (mediana de 8 curtidas, contra 56 nos 13 prompts acima de 100 palavras). Quando você pede "mostre seu talento como motion designer", o produto vira pano de fundo.
+- Diga explicitamente **o que vai na tela**: peça 3 a 5 momentos reais de interface ou 9 a 12 fotos próprias num bloco de entradas. Isso também deixa o prompt reutilizável.
+- **Declare o formato e a resolução**: 76 de 94 lançamentos são horizontais, mas só 12 de 92 disseram o formato no prompt. Para feed de celular, escreva "9:16 vertical, 1080x1920" desde o começo.
+- **Inclua uma lista curta de proibidos de estilo**: frases concretas como "sem visual bege artístico, sem rótulos pequenos acima do título, sem brilhos, partículas ou fusões" cortam o padrão genérico.
+- **Marque a batida**: apenas 11 de 92 citaram BPM ou batida; escrever "algo muda em toda batida" separa filme de lançamento de apresentação de slides.
+
 ## Prompt base
 
 Os 10 prompts da galeria escritos em blocos deram todos força 4 ou 5 (incluem 4 dos 5 força 5). Troque o que está entre colchetes.

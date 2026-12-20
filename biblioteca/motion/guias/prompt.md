@@ -8,6 +8,7 @@ Use quando o usuário mandar uma linha e houver marca, produto ou dado real: exp
 - 230 vídeos com prompt e 2 modelos do site. Mediana de 151 caracteres; 188 prompts (82%) cabem em até 300 caracteres e duas linhas. Só 17 são estruturados (blocos, listas ou 6 linhas ou mais).
 - Força média 3,73 e 20 vídeos com força 5 (8,7%). Prompt curto: média 3,70, 6% com força 5 e 36% com 3 ou menos. Estruturado: média 4,18, 29% com força 5 e 12% com 3.
 - Os 12 vídeos que usam os blocos do site (direction, structure, build, start) têm 4 de força 5 e 8 de força 4: média 4,33, nenhum abaixo de 4. Todos trazem lista de proibidos e conferência de quadros.
+- Análise do blog do prompt-motion.com (out/2026): o mesmo prompt de 26 palavras ("showreel para o currículo") foi colado 33 vezes e variou de 0 a 17.023 curtidas (mediana 5). Os 19 prompts acima de 100 palavras tiveram mediana 56, contra 5 nos de até 26 palavras. Não é o tamanho que resolve: é fechar conceito, proibidos, grade de batidas, método de render e conferência antes de gerar.
 - Tamanho sozinho não explica: de 200 a 400 caracteres, só 3% chegam a 5; acima de 1500, 38%. O salto vem dos blocos, não das palavras a mais.
 - Rodadas declaradas em 97 vídeos: 90 numa tentativa só (média 3,76), 6 com poucas rodadas (3,67), 1 com muitas (3). Ferramenta citada em 58 (média 3,88, contra 3,68 sem citar).
 
@@ -23,6 +24,13 @@ Use quando o usuário mandar uma linha e houver marca, produto ou dado real: exp
 
 - Por família: HTML ou WebGL capturado pelo Playwright, 4,43 (7 vídeos, 3 de força 5); HyperFrames, 4,1 (10, nove de força 4); HTML e JavaScript puros, 3,94 (17); 3D na web, 3,67 (6); Remotion, 3,54 (13, sete em força 3).
 - A ferramenta não decide. Os de cima têm em comum cada quadro calculado pelo tempo, captura determinística e quadros conferidos antes do render; os 14 prompts que pedem tudo "em função do tempo" têm média 4,21. Os Remotion fracos são explicadores genéricos de software, não falhas da ferramenta.
+- Quando escolher cada ferramenta (resumo do comparativo do blog do site, 56 vídeos que citaram o renderizador):
+  - **HTML puro + Playwright e ffmpeg** (23 vídeos): configuração mais simples, serve para tudo (CSS, SVG, Canvas, WebGL); exige escrever `seek(t)` no prompt.
+  - **HyperFrames** (10 vídeos, Apache 2.0): feito para agentes de IA escreverem HTML sem React, com renderizador pronto; padrão deste projeto.
+  - **Remotion** (13 vídeos): ótimo quando o produto já está em React e você reaproveita componentes; atenção à licença comercial para empresas.
+  - **Three.js** (5 vídeos): cenas 3D reais com luz e câmera em movimento; para motion plano só aumenta a complexidade.
+  - **Manim** (1 vídeo): explicadores matemáticos e gráficos técnicos.
+  Sempre nomeie a ferramenta no prompt, para não deixar o agente escolher outra a cada rodada.
 - Rodadas não consertam pedido fraco. Os 10 vídeos de força 5 que declaram rodadas foram feitos numa tentativa só; o único com muitas rodadas ficou em força 3. Ponha a revisão dentro do prompt em vez de corrigir depois.
 
 ## Os dois modelos do site
@@ -65,13 +73,20 @@ Nos 14 prompts com linha de proibidos, os mais citados: brilho (11), cara de mod
 10. Jargão de animador, timecode e moldura de editor na tela, salvo quando são o conceito.
 11. Aleatório sem semente e animação CSS solta: o render deixa de bater com a prévia.
 12. "Qualquer coisa com cara de modelo pronto": os melhores escrevem isso com todas as letras.
+13. **Diga o que fazer no lugar**: "sem fusão; cada cena nasce de um objeto da anterior" funciona muito melhor que só "sem fusão". E evite "movimento que não nasce de nenhum elemento já na tela": se um efeito ou explosão não tem origem nem destino, é enfeite. Na contagem do blog do site sobre as listas de proibidos (16 de 230 prompts, mediana 56 curtidas contra 7 no geral), texto e molduras de HUD nos cantos também aparecem como marca típica de vídeo feito por IA sem direção.
 
-## Como pedir a conferência de quadros
+## Como pedir a conferência de quadros e corrigir
 
-1. Antes do código: "Mostre o conceito em uma linha, o mapa de batidas com cada tempo e 4 quadros-chave (gancho, produto, auge, fecho). Espere minha aprovação." Na galeria, o pedido de mapa e 4 quadros aparece em [Lançamento de app de fotos em plano único, da tela à moldura na parede](http://127.0.0.1:8766/?workspace=81287ed7-121b-4249-88f2-bff35d60e1cb&ref=motion-twoclipping-221cab); o de quadros em tempos exatos (0; 1,6; 2,5; 5; 6,5; 9,3 e 11 s) em [Voo de câmera 3D sobre uma landing page deitada no chão do estúdio](http://127.0.0.1:8766/?workspace=81287ed7-121b-4249-88f2-bff35d60e1cb&ref=motion-twoclipping-d89be5).
-2. Antes do render completo: "Gere um quadro por batida (ou um por cena) e olhe todos. Corrija o que estiver poluído, fora da batida, sobreposto, fora da área segura ou ilegível com o quadro reduzido a 390 px de largura."
-3. Depois do rascunho: procurar saltos de um quadro (diferença três vezes maior que a dos vizinhos), conferir a emenda do loop e as passagens rápidas quadro a quadro. Os mais exigentes pedem uma folha de contato com todos os quadros ([Lançamento de modelo de imagem com legendas digitadas e vidro líquido](http://127.0.0.1:8766/?workspace=81287ed7-121b-4249-88f2-bff35d60e1cb&ref=motion-rossaxbt-3085b7)) e um crítico novo, que não construiu a peça, para rever o render ([Promo de galeria feito só com o site real e uma câmera contínua](http://127.0.0.1:8766/?workspace=81287ed7-121b-4249-88f2-bff35d60e1cb&ref=motion-antonio-kodheli-490109)).
+1. Antes do código: "Mostre 3 ideias realmente diferentes (cada uma com 1 quadro parado), a lista de materiais e o mapa de batidas com uma coluna 'por que a batida existe' (se não houver motivo, a batida sai). Espere minha aprovação." Na galeria, o pedido de mapa e 4 quadros aparece em [Lançamento de app de fotos em plano único, da tela à moldura na parede](http://127.0.0.1:8766/?workspace=81287ed7-121b-4249-88f2-bff35d60e1cb&ref=motion-twoclipping-221cab); o de quadros em tempos exatos (0; 1,6; 2,5; 5; 6,5; 9,3 e 11 s) em [Voo de câmera 3D sobre uma landing page deitada no chão do estúdio](http://127.0.0.1:8766/?workspace=81287ed7-121b-4249-88f2-bff35d60e1cb&ref=motion-twoclipping-d89be5).
+2. Antes do render completo: "Gere uma folha de contato com um quadro do meio de cada batida (um foco com pelo menos 50% a 60% da largura, texto legível a 390 px / 32 px em 1080p, cantos limpos, espaçamento regular e layout diferente a cada cena) e **tiras de transição**: todos os quadros de 0,3 s antes até 0,3 s depois de cada troca." Quadro parado não mostra se a transição pulou ou travou.
+3. Depois do rascunho: procurar saltos de um quadro (diferença três vezes maior que a dos vizinhos), conferir a emenda do loop e assistir ao vídeo inteiro em velocidade real. Os mais exigentes pedem uma folha de contato com todos os quadros ([Lançamento de modelo de imagem com legendas digitadas e vidro líquido](http://127.0.0.1:8766/?workspace=81287ed7-121b-4249-88f2-bff35d60e1cb&ref=motion-rossaxbt-3085b7)) e um crítico novo, que não construiu a peça, para rever o render ([Promo de galeria feito só com o site real e uma câmera contínua](http://127.0.0.1:8766/?workspace=81287ed7-121b-4249-88f2-bff35d60e1cb&ref=motion-antonio-kodheli-490109)).
 4. No HyperFrames: `npx hyperframes check --json` para layout e contraste, `npx hyperframes snapshot --at 0,0.5,1,...` com um tempo por batida, leitura dos PNGs, render `--quality draft` para conferir e `--quality delivery` no fim.
+5. **Como pedir correções** (do guia de 13/11/2026 do blog):
+   - Cite o segundo exato e o que deve acontecer no lugar ("Em 18,3 s corta seco para a caixa vazia; faça o texto acima do botão subir em arco até a caixa e crescer até o tamanho dela").
+   - Mude uma coisa por vez e proteja o que já funciona ("Não mexa em nada a partir de 2,9 s").
+   - Peça prova em quadros ("Mostre todos os quadros de 18,0 a 19,0 s"), em vez de perguntar "ficou bom?".
+   - Abra uma sessão nova a cada rodada de polimento, guardando plano, tabela de batidas e decisões em arquivos (em sessões longas, cada rodada relê a conversa inteira e pode custar mais que o dobro da anterior).
+   - **O que a IA não julga sozinha:** ela não ouve o áudio (ouça de olhos fechados para sentir encaixe e agressividade) e acerta apenas de forma moderada a sensação de movimento (assista sempre em velocidade real antes de aprovar).
 
 ## O que os melhores fazem
 
